@@ -1,0 +1,39 @@
+{
+  "name": "project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "node ./bin/www",
+    "watch": "nodemon index.js -e ejs,js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@colors/colors": "^1.6.0",
+    "bcrypt": "^5.1.1",
+    "connect-flash": "^0.1.1",
+    "connect-livereload": "^0.6.1",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "datatables.net-dt": "^2.1.8",
+    "dotenv-extended": "^2.9.0",
+    "ejs": "^3.1.10",
+    "env": "^0.0.2",
+    "express": "^4.21.1",
+    "express-mysql-session": "^3.0.3",
+    "express-session": "^1.18.1",
+    "jsonwebtoken": "^9.0.2",
+    "livereload": "^0.9.3",
+    "multer": "^1.4.5-lts.1",
+    "mysql2": "^3.11.3",
+    "node-watch": "^0.7.4",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "project": "file:",
+    "reload": "^3.3.0",
+    "sequelize": "^6.37.5",
+    "sequelize-cli": "^6.6.2"
+  }
+}

@@ -1,0 +1,84 @@
+<%- include('../layouts/master.ejs') %>
+<div class="content-wrapper">
+   <div class="container-xxl flex-grow-1 container-p-y">
+         <div class="col-md-6 col-lg-4 mb-3 m-4">
+          <div class="card h-100">
+            <img class="card-img-top" src="/images/<%= result.image %>" alt="Card image cap" />
+            <div class="card-body">
+              <h5 class="card-title"><%= result.name %></h5>
+              <p class="card-text">
+                <%= result.description%></p>
+              <a href="javascript:void(0)" class="btn btn-outline-success">Add to Favorite</a>
+            </div>
+          </div>
+        </div>
+        
+        <h5 class="card-header" >  Images</h5> 
+        <div class="table-responsive mb-4">
+          <table class="table"> 
+            <thead> 
+                  <tr>
+            <% if (images!=0) { %>
+              <% for(item of images){%>
+                      <th>  
+                          <div class="card" style="width: 200px;height:200px;">
+                            <img class="card-img-top" style="width: 200px;height:200px;" src="/images/<%=item.image%>"/>
+                          </div>
+                        
+                      </th> 
+                  <%}}%>
+                  </tr>
+            </thead>
+          </table>
+          </div>
+              <h5 class="card-header"> Colors </h5>
+          <table class="table dt-responsive nowrap w-80"> 
+            <thead> 
+                  <tr>
+            <% if (result.Colors!=0) { %>
+             
+              <% for(item of result.Colors){ %>
+                      <th> 
+                        <div class="row row-cols-1 row-cols-md-1">
+                          <div class="col">
+                            <div class="card h-100">
+                              <div class="card-body"> 
+                                <p class="card-text">
+                                  <%=item.name %> 
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </th> 
+                  <%}}%>
+                  </tr>
+            </thead>
+          </table>
+          
+          <table class="table dt-responsive nowrap w-100"> 
+            <thead> 
+                <tr>
+                  <% if (result.Sizes!=0) { %>
+                    <h5 class="card-header">Sizes </h5>
+                <% for(item of result.Sizes){ %>
+                    <th> 
+                      <div class="row row-cols-1 row-cols-md-1">
+                        <div class="col">
+                          <div class="card h-100">
+                            <div class="card-body"> 
+                              <p class="card-text">
+                                <%=item.name %> 
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </th> 
+                <%}}%>
+                </tr>
+            </thead>
+          </table>
+    </div> 
+</div> 
+<%- include('../layouts/footer.ejs') %>

@@ -1,0 +1,90 @@
+<%- include('../layouts/master.ejs') %>
+<% if(status==500){ %> 
+    <div class="alert alert-danger alert-dismissible" style="margin-bottom: 0px;margin-right: 26px;margin-top: 5px;margin-left: 23px;" role="alert">
+        
+        <%= msg %>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    
+<% }
+ else if(status==201){ %> 
+     
+    <div class="alert alert-success alert-dismissible" style="margin-bottom: 0px;margin-right: 26px;margin-top: 5px;margin-left: 23px;" role="alert">
+      <%= msg %> 
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <%}%>
+    <div class="row" style="border-right-width: 11px;border-right-style: solid;padding-right: 30px;">
+  <div class="col-12">
+      <div class="page-title-box">
+          <div class="page-title-right" style="margin-top: 0px;">
+              <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Hyper</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">eCommerce</a></li>
+                        <li class="breadcrumb-item active">Colors</li>
+                    </ol>
+                </div> 
+            </div>
+        </div>
+    </div>     
+    <!-- end page title --> 
+
+    <div class="dt-example" style="padding-right: 22px;padding-left: 22px;padding-bottom: 40px;">
+      <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body"> 
+                  <div class="row mb-2">
+                    <div class="col-sm-4">
+                      add new Color
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="text-sm-end">
+                            <button type="button" class="btn btn-success mb-2 me-1"><i class="mdi mdi-cog-outline"></i></button>
+                            <button type="button" class="btn btn-light mb-2 me-1">Import</button>
+                            <button type="button" class="btn btn-light mb-2">Export</button>
+                        </div>
+                    </div> 
+                </div>
+                    <div class="tab-content">
+
+                        <div class="tab-pane show active" id="basic-datatable-preview">
+                         
+                            <form action="/banners/add" method="post" enctype="application/x-www-form-urlencoded">
+                                <div class="mb-3 col-md-5">
+                            
+
+                            <label class="form-label" for="basic-icon-default-fullname">product</label>
+                            <div class="input-group input-group-merge">
+                              <select name="ProductId" required id="ProductId" class="select2 form-select">
+                                <option value="">Select product</option> 
+                                <%  
+                                for(let product of products) { %>
+                                  
+                                  <option value="<%= product.id%>"> <%= product.name %> </option>
+                              
+                                  <%}%>
+           
+                            </select>
+                              
+                            </div>
+
+                        </div>
+                              <button type="submit"  style="margin-top: 5px;" class="btn btn-outline-success">Send</button>
+                            </form> 
+
+
+
+                            
+                        </div> <!-- end preview-->
+                    </div> <!-- end tab-content-->
+                </div> <!-- end card body-->
+            </div> <!-- end card -->
+        </div><!-- end col-->
+      </div>
+    </div>
+  </div>
+</div> 
+  <%- include('../layouts/footer.ejs') %>
+

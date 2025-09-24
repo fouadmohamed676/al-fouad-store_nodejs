@@ -1,0 +1,63 @@
+<%- include('../layouts/master.ejs') %>
+<div class="row" style="border-right-width: 11px;border-right-style: solid;padding-right: 30px;">
+  <div class="col-12">
+      <div class="page-title-box">
+          <div class="page-title-right" style="margin-top: 0px;">
+              <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Hyper</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">eCommerce</a></li>
+                        <li class="breadcrumb-item active">Size</li>
+                    </ol>
+                </div> 
+            </div>
+        </div>
+    </div>     
+    <!-- end page title --> 
+
+    <div class="dt-example" style="padding-right: 22px;padding-left: 22px;padding-bottom: 40px;">
+      <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body"> 
+                  <div class="row mb-2">
+                    <div class="col-sm-4">
+                      add new Size
+                    </div>
+                    <div class="col-sm-8">
+                        <div class="text-sm-end">
+                            <button type="button" class="btn btn-success mb-2 me-1"><i class="mdi mdi-cog-outline"></i></button>
+                            <button type="button" class="btn btn-light mb-2 me-1">Import</button>
+                            <button type="button" class="btn btn-light mb-2">Export</button>
+                        </div>
+                    </div><!-- end col-->
+                </div>
+                    <div class="tab-content">
+
+                        <div class="tab-pane show active" id="basic-datatable-preview">
+                         
+                            
+
+
+                          <form action="/size/add" method="post" enctype="application/x-www-form-urlencoded">
+                            <div class="mb-3 col-md-5">
+                              <label class="form-label" for="basic-icon-default-fullname">Name</label>
+                               
+                                <div class="form-floating  mb-3">
+                                  <input  type="text" required name="name" class="form-control" id="floatingInput" placeholder="XXL" />
+                                  <label for="floatingInput">name</label>
+                                </div>
+                              </div>
+                            <button type="submit"  style="margin-top: 5px;" class="btn btn-outline-success">Send</button>
+                          </form> 
+ 
+                        </div> <!-- end preview-->
+                    </div> <!-- end tab-content-->
+                </div> <!-- end card body-->
+            </div> <!-- end card -->
+        </div><!-- end col-->
+      </div>
+    </div>
+  </div>
+</div> 
+  <%- include('../layouts/footer.ejs') %>
+

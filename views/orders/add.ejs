@@ -1,0 +1,95 @@
+  <%- include('../layouts/master.ejs') %>
+    <!-- Start Content-->
+ <!-- start page title -->
+      <div class="row" style="border-right-width: 11px;border-right-style: solid;padding-right: 30px;">
+          <div class="col-12">
+              <div class="page-title-box">
+                  <div class="page-title-right" style="margin-top: 0px;">
+                      <ol class="breadcrumb m-0">
+                          <li class="breadcrumb-item"><a href="javascript: void(0);">Hyper</a></li>
+                          <li class="breadcrumb-item"><a href="javascript: void(0);">eCommerce</a></li>
+                          <li class="breadcrumb-item active">Orders</li>
+                      </ol>
+                  </div> 
+              </div>
+          </div>
+      </div>     
+      <!-- end page title --> 
+
+      <div class="row">
+          <div class="col-12" style="padding-left: 21px;padding-right: 21px;border-bottom-width: 35px;border-bottom-style: solid;">
+              <div class="card">
+                  <div class="card-body">
+                      <div class="row mb-2">
+                          <div class="col-xl-8">
+                              <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                                   
+                                  <div class="col-auto">
+                                       
+                                  </div>
+                              </form>                            
+                          </div>
+                          <div class="col-xl-4">
+                              <div class="text-xl-end mt-xl-0 mt-2">
+                                  <a href="/orders/add" type="button" class="btn btn-buy-now mb-2 me-2"><i class="mdi mdi-basket me-1"></i> Add New Order</a>
+                                  <button type="button" class="btn btn-light mb-2">Export</button>
+                              </div>
+                          </div><!-- end col-->
+                      </div>
+
+                    <div class="tab-content">
+
+                        <div class="tab-pane show active" id="basic-datatable-preview">
+                         
+
+
+                          <form action="/orders/add" method="post" enctype="application/x-www-form-urlencoded">
+                            <div class="mb-3 col-md-5">
+                              <label class="form-label" for="basic-icon-default-fullname">Quantity</label>
+                               
+                                <div class="form-floating">
+                                  <input  type="number"name="quantity" required class="form-control" id="floatingInput" placeholder="1 2 3" />
+                                  <label for="floatingInput">Quantity</label>
+                                </div>
+
+
+                                <label class="form-label" for="basic-icon-default-fullname">User</label>
+
+                                <div class="input-group input-group-merge">
+                              <select required name="UserId" id="UserId" class="select2 form-select">
+                                <option value="">Select User</option> 
+                                <% for(let user of users) { %>
+                                  
+                                  <option value="<%= user.id %>"> <%= user.userName %> </option>
+                                   
+                                  <%  } %>
+           
+                            </select>
+                              
+                            </div>
+                            <label class="form-label" for="basic-icon-default-fullname">product</label>
+
+                            <div class="input-group input-group-merge">
+                              <select required name="ProductId" id="ProductId" class="select2 form-select">
+                                <option value="">Select Product</option> 
+                                <%  
+                                for(let product of products) { %>
+                                  <option value="<%=product.id%>"> <%=product.name%> </option>
+                                  <%}%> 
+                                  </select>
+                             </div>
+                              </div>
+                            <button type="submit"  style="margin-top: 5px;" class="btn btn-outline-success">Send</button>
+                          </form> 
+                        </div> <!-- end preview-->
+                    </div> <!-- end tab-content-->
+                </div> <!-- end card body-->
+            </div> <!-- end card -->
+        </div><!-- end col-->
+      </div>
+    </div>
+  </div>
+</div> 
+  <%- include('../layouts/footer.ejs') %>
+
+

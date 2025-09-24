@@ -1,0 +1,172 @@
+<%- include('../layouts/master.ejs') %> 
+ <!-- start page title -->
+ <div class="row" style="border-right-width: 11px;border-right-style: solid;padding-right: 30px;">
+  <div class="col-12">
+      <div class="page-title-box">
+          <div class="page-title-right" style="margin-top: 0px;">
+              <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">Hyper</a></li>
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">eCommerce</a></li>
+                  <li class="breadcrumb-item active">Product</li>
+              </ol>
+          </div> 
+      </div>
+  </div>
+</div>     
+<!-- end page title --> 
+
+<div class="row" style="margin-bottom: 40px;">
+    <div class="col-12" style="padding-left: 21px;padding-right: 21px;border-bottom-width: 35px;">
+        <div class="card">
+            <div class="card-body">
+                <div class="row mb-2">
+                    <div class="col-xl-8">
+                        <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                            <div class="col-auto">  
+                            </div>
+                        </form>                            
+                    </div>
+                    <div class="col-xl-4">
+                        <div class="text-xl-end mt-xl-0 mt-2">
+                            <a href="/products/add" type="button" class="btn btn-outline-success mb-2 me-2 "><i class="mdi mdi-basket me-1"></i> Add New Product</a>
+                            <button type="button" class="btn btn-light mb-2">Export</button>
+                        </div>
+                    </div><!-- end col-->
+                </div>
+                <div class="row"> 
+                    <div class="col-xl">
+                          <div class="card mb-4">
+                            <div class="card-body">
+                              <form action="/products/update/<%=result.id%>" id="add-form" method="post" enctype="multipart/form-data">
+                                <div class="mb-3">
+                                  <label class="form-label" for="basic-default-fullname">Full Name</label>
+                                  <input type="text" name="name" value="<%=result.name%>" class="form-control" id="basic-default-fullname" placeholder="John Doe" />
+                                </div>
+                                <div class="mb-3">
+                                  <label class="form-label" for="basic-default-Price">Price</label>
+                                  <input type="number" name="price" value="<%=result.price%>" class="form-control" id="basic-default-Price" placeholder="$ 1200" />
+                                </div>
+                                <div class="mb-3">
+                                  <label class="form-label" for="basic-default-email">Description</label>
+                                  <div class="input-group input-group-merge">
+                                    <input
+                                      type="text"
+                                      id="basic-default-email"
+                                      class="form-control"
+                                      name="description"
+                                      value="<%=result.description%>"
+                                      placeholder="tel instead of product description..."
+                                      aria-label="tel instead of product description..."
+                                      aria-describedby="basic-default-email2"
+                                    />
+                                  </div>
+                                  <div class="form-text">You can use letters, numbers & periods</div>
+                                </div>
+                                <div class="m-3">
+                                  <label class="form-label" for="basic-default-image">Image</label>
+                                  <div class="col-md-6">
+                                    <div class="card">
+                                      <img type="file" class="card-img-top" src="/images/<%= result.image %>" alt="Card image cap" />
+                                      
+                                    </div>
+                                  </div>
+                                  <div class="mb-3">
+                                    <label for="formFile" class="form-label">Select image</label>
+                                    <input name="image" class="form-control" type="file" id="formFile" />
+                                  </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary" style="margin-top: 15px;">Send</button>
+                              </form>
+                            </div>
+                          </div> 
+                          <div class="card mb-4">
+                            <div class="card-body">
+                              <div class="mb-3">
+                                <form action="/products/addImage/<%=result.id%>" id="add-form" method="post" enctype="multipart/form-data">
+                                  <label for="exampleFormControlSelect2" class="form-label"> <h6>Select Multi Images</h6> </label>
+                                  <input name="image" multiple required class="form-control" type="file" id="formFile"/>                           
+                                  <input type="number" required name="ProductId" hidden value="<%=result.id%>" class="form-control" id="basic-default-Price" placeholder="$ 1200" />
+                                <button type="submit" class="btn btn-outline-primary" style="margin-top: 15px;">Send</button>
+                                </form>
+                              </div> 
+                            </div>
+                          </div>
+                    </div> 
+                  <div class="col-xl">
+                          <div class="card mb-4">
+                            <div class="card-body">
+                              <div class="mb-3">
+                                <form action="/products/addSize/<%=result.id%>" id="add-form" method="post" enctype="application/x-www-form-urlencoded">
+                                  <label for="exampleFormControlSelect2" class="form-label">Select Product Size</label>
+                                  <input type="number" name="ProductId" hidden value="<%=result.id%>" class="form-control" id="basic-default-Price" placeholder="$ 1200" />
+                                  <select
+                                  multiple
+                                  class="form-select"
+                                  id="exampleFormControlSelect2"
+                                  name="SizeId"
+                                  aria-label="Multiple select example"
+                                >
+                                  <option selected>Open this select menu</option>
+                                  <% for(let size of sizes) {%>
+                                      <option value="<%= size.id%>"> <%= size.name %> </option>
+                                      <%}%>
+                                </select>
+                            
+                                <button type="submit" class="btn btn-outline-primary" style="margin-top: 15px;">Send</button>
+                                </form>
+                              </div> 
+                            </div>
+                          </div>
+
+                          <div class="card mb-4">
+                            <div class="card-body">
+                              <div class="mb-3">
+                                <form action="/products/addColor/<%=result.id%>" id="add-form" method="post" enctype="application/x-www-form-urlencoded">
+                                  <label for="exampleFormControlSelect2" class="form-label">Select Product Color</label>
+                                  <input type="number" name="ProductId" hidden value="<%=result.id%>" class="form-control" id="basic-default-Price" placeholder="$ 1200" />
+                                  <select
+                                  multiple
+                                  class="form-select" id="exampleFormControlSelect2"
+                                  name="ColorId" aria-label="Multiple select example">
+                                  <option selected>Open this select menu</option>
+                                  <% for(let color of colors) {%>
+                                      <option value="<%= color.id%>"> <%= color.name %> </option>
+                                      <%}%>
+                                </select> 
+                                <button type="submit" class="btn btn-outline-primary" style="margin-top: 15px;">Send</button>
+                                </form>
+                              </div> 
+                            </div>
+                          </div>
+                  
+                          <div class="card mb-4">
+                            <div class="card-body">
+                              <div class="mb-3">
+                                <form action="/products/addSimilarProduct/<%=result.id%>" id="add-form" method="post" enctype="application/x-www-form-urlencoded">
+                                  <label for="exampleFormControlSelect2" class="form-label">Select Similar Product</label>
+                                  <input type="number" name="ProductId" hidden value="<%=result.id%>" class="form-control" id="basic-default-Price" placeholder="$ 1200" />
+                                  <select
+                                  multiple
+                                  class="form-select"
+                                  id="exampleFormControlSelect2"
+                                  name="similarProductId"
+                                  aria-label="Multiple select example"
+                                >
+                                  <option selected>Open this select menu</option>
+                                  <% for(let product of products) {%>
+                                      <option value="<%= product.id%>"> <%= product.name %> </option>
+                                      <%}%>
+                                </select>
+                            
+                                <button type="submit" class="btn btn-outline-primary" style="margin-top: 15px;">Send</button>
+                                </form>
+                              </div> 
+                            </div>
+                          </div>
+
+                  </div> 
+                </div>
+            </div>
+     </div> 
+</div>
+<%- include('../layouts/footer.ejs') %>

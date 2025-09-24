@@ -1,0 +1,87 @@
+<%- include('../layouts/master.ejs') %>
+ <!-- start page title -->
+ <div class="row" style="border-right-width: 11px;border-right-style: solid;padding-right: 30px;">
+  <div class="col-12">
+      <div class="page-title-box">
+          <div class="page-title-right" style="margin-top: 0px;">
+              <ol class="breadcrumb m-0">
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">Hyper</a></li>
+                  <li class="breadcrumb-item"><a href="javascript: void(0);">eCommerce</a></li>
+                  <li class="breadcrumb-item active">Product</li>
+              </ol>
+          </div> 
+      </div>
+  </div>
+</div>     
+<!-- end page title --> 
+
+<div class="row" style="margin-bottom: 40px;">
+  <div class="col-12" style="padding-left: 21px;padding-right: 21px;border-bottom-width: 35px;">
+      <div class="card">
+          <div class="card-body">
+              <div class="row mb-2">
+                  <div class="col-xl-8">
+                      <form class="row gy-2 gx-2 align-items-center justify-content-xl-start justify-content-between">
+                          <div class="col-auto">  
+                          </div>
+                      </form>                            
+                  </div>
+                  <div class="col-xl-4">
+                      <div class="text-xl-end mt-xl-0 mt-2">
+                          <a href="/products/add" type="button" class="btn btn-outline-success mb-2 me-2 "><i class="mdi mdi-basket me-1"></i> Add New Product</a>
+                          <button type="button" class="btn btn-light mb-2">Export</button>
+                      </div>
+                  </div><!-- end col-->
+              </div>
+
+        <div class="tab-pane show active" id="basic-datatable-preview">
+            <table id="basic-datatable" class="table dt-responsive nowrap w-100">
+                    <thead class="table-light">
+                                <tr class="text-nowrap">
+                                        <th>Name</th>
+                                        <th>Price</th> 
+                                        <th>Category</th>
+                                        <th>Status</th> 
+                                        <th>Option</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <% for(item of result) { %>
+                                    <tr> 
+                                        <td> <%=item.name %></td>
+                                        <td> <%=item.price %> $ </td> 
+                                        <td> <%=item.Category.name %></td> 
+                                        <td>
+                                        <% if (item.status_id ==1) { %>
+                                        <span class="badge bg-success">Active</span>
+                                        <% }else{%>
+                                            <span class="badge bg-danger">Not Active</span>
+                                            <%}%> 
+                                        </td>  
+                                        <td>   
+                                        <% if (item.status_id ==1){ %>
+                                                <a href="/products/details/<%= item.id%>">
+                                                <i class="btn btn-outline-primary bx bx-show"></i> </a>
+                                                <a href="/products/edit/<%= item.id%>">
+                                                <i class="btn btn-outline-secondary bx bx-edit"></i> </a>
+                                                
+                                                <a href="/products/delete/<%= item.id%>">
+                                                <i class="btn btn-outline-danger bx bx-trash"></i> </a> 
+                                                <% } else if (item.status_id ==0){%> 
+                                                <a href="/products/restore/<%= item.id%>">
+                                                <i class="btn btn-outline-success bx bx-check-double"></i> </a> 
+                                            <%}}%> 
+                                        </td>
+                                    </tr>   
+                                </tbody>
+                            </table>                                           
+                        </div> <!-- end preview-->
+                      </div> <!-- end tab-content-->
+                  </div> <!-- end card body-->
+              </div> <!-- end card -->
+          </div><!-- end col-->
+        </div>
+      </div>
+    </div>
+</div> 
+ <%- include('../layouts/footer.ejs') %>
